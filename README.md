@@ -280,7 +280,7 @@ These are also stated in the paper:
 - All data are GPS L1 C/A; constellation switching is implemented but not exercised.
 - The detector thresholds were set on the clean recordings, which are also the authentic streams of the scenarios (TEXBAT has no independent ones).
 - The protection level is valid only if the detector's reference epoch k0 precedes the onset; the slow defense-aware attack on the dynamic recording violates this.
-- The latency was measured with this Python implementation on one core of a server CPU (AMD EPYC 9334); 15 % of the epochs exceed the 100 ms epoch interval.
+- The latency was measured with this Python implementation on one core of a server CPU (AMD EPYC 9334): 49 ms per epoch on average on ds6, 48 ms on ds4 and 113 ms under attack profile 4 on the dynamic recording, with 15 %, 25 % and 38 % of the epochs exceeding the 100 ms epoch interval (`results/latency.csv`).
 - The evaluation is open loop.
 
 ---
