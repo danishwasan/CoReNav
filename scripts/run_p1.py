@@ -157,8 +157,8 @@ def main():
     ap.add_argument("--tau", type=float, default=50.0)
     ap.add_argument("--tau0", type=float, default=10.0)
     ap.add_argument("--tau-joint", type=float, default=None,
-                    help="default per dynamics class, above the attack-free maxima of the joint "
-                         "statistic (kappa0 = 1.5, NHC, 2026-12-18): static 18.0 -> 35, dynamic 54.5 -> 70")
+                    help="default per dynamics class, above the maxima of the joint statistic on the "
+                         "attack-free runs (five seeds, kappa0 = 1.5): static 18.5 -> 35, dynamic 55.7 -> 70")
     ap.add_argument("--clip-alpha", type=float, default=None,
                     help="robust CUSUM (default: 1e-3 for dynamic recordings, none for static)")
     ap.add_argument("--n-p", type=int, default=100)
