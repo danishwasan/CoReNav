@@ -1,0 +1,55 @@
+# Residual mechanisms g_theta (corenav/models/flows.py). Report the
+# architecture values in Section V-C of the paper.
+
+architecture:
+  n_splines: 3          # monotone RQ-spline layers after one conditional affine layer
+  bins: 8
+  hidden: 64
+  tail_bound: 5.0       # spline domain [-B, B] in standardized units; identity outside
+  L: 5                  # lagged residuals of the same satellite in the context (0.5 s at 10 Hz)
+  tdcp_cn0_context: true  # C/N0 in the TDCP flow's context (2026-12-15, cleanDynamic analysis)
+
+training:
+  lr: 0.001
+  batch: 512
+  max_iters: 6000
+  eval_every: 100
+  patience: 15          # evaluations without validation improvement
+  val_fraction: 0.2     # last part of the training window (by time) for early stopping
+  seed: 0
+
+residuals:
+  el_mask_deg: 10.0
+  min_arc_epochs: 20    # phase arcs shorter than 2 s are dropped (ambiguity poorly fixed)
+  # No TDCP below this C/N0 (training and run time: configs/ekf.yaml). On
+  # cleanDynamic the median |TDCP residual| is 84 mm below 35 dB-Hz (slips
+  # without a loss-of-lock flag) against 2-10 mm above.
+  tdcp_cn0_min_dbhz: 35.0
+  carrier_lock_min: 0.85
+
+# Per-recording reference state and data split, in seconds from the start of
+# the recording file (t_file). The training window must end before
+# (earliest attack onset in any scenario replaying this recording) - W epochs.
+recordings:
+  cleanStatic:
+    env: 0
+    # Median SPP position over the full recording (development log, 2026-12-08).
+    # Replace by surveyed antenna coordinates if TEXBAT publishes them.
+    ref_ecef_m: [-741991.001, -5462228.722, 3198020.521]
+    # Onsets measured (configs/onsets.yaml, 2026-12-13): the earliest over
+    # ds1-4, 7, 8 is ds2 at clean file 103.2 s, so the leakage rule allows up
+    # to 98.2 s. 80.0 s is kept (18 s further margin; the flows, the GM fit
+    # and the shift-test results so far use it). Extending to 98 s would add
+    # ~18 s of training data and needs a retrain.
+    train_end_file_s: 80.0
+  cleanDynamic:
+    env: 1
+    # No published ground truth: reference trajectory from the recording
+    # itself (scripts/make_reference_traj.py: TDCP-integrated shape anchored
+    # to the median SPP position). TDCP residuals are made independent of the
+    # reference steps by the line-of-sight projection (residuals.py).
+    ref_traj: reference_traj.parquet
+    # Onsets (configs/onsets.yaml): earliest ds5 at clean file 102.3 s, so the
+    # leakage rule allows up to 97.3 s. The recording starts at 37.7 s and the
+    # vehicle drives from ~40 s.
+    train_end_file_s: 97.0

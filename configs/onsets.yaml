@@ -1,0 +1,81 @@
+# Attack onsets of the TEXBAT scenarios (S1). Measured, not taken from the
+# TEXBAT publications (which do not give them). Times in seconds of the
+# scenario's own recording file (sample counter / 25 MS/s) and as GPS time of
+# week (TOW, week 1705). Methods:
+#
+#   sample: first byte at which the scenario file differs from its clean file
+#           (`cmp`). Exact time the spoofing signal was added; only possible
+#           where the scenario was produced by digital addition to the clean
+#           recording (ds7, ds8). Other scenarios were re-recorded through RF
+#           and differ from byte 1.
+#   obs_pprx / obs_gnsssdr: first time the scenario's observables leave the
+#           band of agreement with the clean recording at the same GPS time
+#           (scripts/measure_onsets.py: K = 8 robust sigma of the first 20 s,
+#           1-s running median, held for 2 s; statistics: mean C/N0
+#           difference (cn0), its spread over satellites (cn0d), common-mode
+#           pseudorange difference (cm), max per-satellite pseudorange
+#           difference after the clock term (dif), common-mode and
+#           per-satellite Doppler difference (dopc, dopd); per-satellite
+#           statistics leave out arc edges (1 s) and, for dif/dopd, clean
+#           C/N0 < 37 dB-Hz). pprx = UT receiver observables shipped with
+#           TEXBAT (processed/), gnsssdr = ours. Values from the 2026-12-13
+#           run of all eight scenarios; per-statistic times in file s.
+#           Check of the method on ds7/ds8 (exact sample onset 110.006 s):
+#           first flag 110.5 s, i.e. ~0.5 s latency.
+#
+# The leakage rule uses, per clean recording, the earliest onset in GPS time
+# over the scenarios that replay it, minus W epochs (configs/flows.yaml).
+
+clean_of:
+  cleanStatic: [ds1, ds2, ds3, ds4, ds7, ds8]
+  cleanDynamic: [ds5, ds6]
+
+onsets:
+  ds1:
+    # cn0d steps 0.13 -> 0.72 dB at 118.7 s (no drift before); the switch
+    # itself is a 0.9-s observable gap (125.2-126.1 s), after which C/N0 is
+    # ~2 dB lower and per-satellite pseudoranges jump 50-150 m.
+    obs_gnsssdr: {file_s: 118.7, tow: 478000.6, first_statistic: cn0d,
+                  per_statistic: {cn0: 125.9, cn0d: 118.7, cm: 125.9, dif: 126.9, dopd: 126.9},
+                  gap_before_switch_file_s: [125.2, 126.1]}
+  ds2:
+    obs_pprx: {file_s: 102.4, tow: 477984.8, first_statistic: per_satellite_pseudorange}
+    # The shift test sees a one-epoch carrier-phase disturbance on 9 of 10
+    # channels at 99.4 s (TOW 477981.8), 0.8 s before cn0d (development log).
+    obs_gnsssdr: {file_s: 100.2, tow: 477982.6, first_statistic: cn0d,
+                  per_statistic: {cn0: 110.6, cn0d: 100.2, cm: 110.2, dif: 115.5, dopc: 134.5}}
+  ds3:
+    obs_pprx: {file_s: 117.6, tow: 477999.2, first_statistic: per_satellite_pseudorange}
+    obs_gnsssdr: {file_s: 115.4, tow: 477997.0, first_statistic: [cn0d, dif],
+                  per_statistic: {cn0: 119.9, cn0d: 115.4, cm: 119.9, dif: 115.4, dopd: 119.7}}
+  ds4:
+    obs_gnsssdr: {file_s: 110.5, tow: 477992.7, first_statistic: cn0d,
+                  per_statistic: {cn0: 114.7, cn0d: 110.5, cm: 113.9, dif: 114.1}}
+  ds5:
+    # vs cleanDynamic. Mixed-sign per-satellite C/N0 changes from ~99-100 s
+    # (PRN 9 +1.3, PRN 15 -1.7, PRN 21 -1.7 dB) that the mean misses.
+    # Before the arc-edge / weak-signal masks, dopd fired at 53.7 s: a fade
+    # of PRN 3 (C/N0 39 -> 32 dB-Hz) in the drive, not the attack.
+    obs_gnsssdr: {file_s: 100.0, tow: 429677.0, first_statistic: cn0d,
+                  per_statistic: {cn0: 102.6, cn0d: 100.0, cm: 102.4, dif: 102.3, dopc: 144.4}}
+  ds6:
+    # vs cleanDynamic. At 101 s C/N0 moves 0.4-1.4 dB on 8 of 10 satellites
+    # tracked throughout (PRN 27 became common at 100 s; not the cause).
+    obs_gnsssdr: {file_s: 101.1, tow: 429678.4, first_statistic: cn0d,
+                  per_statistic: {cn0: 101.3, cn0d: 101.1, cm: 104.5, dif: 114.5}}
+  ds7:
+    sample: {byte: 11000616931, sample_index: 2750154232, file_s: 110.006, tow: 477989.39}
+    obs_pprx: {file_s: 114.2, tow: 477993.6, first_statistic: per_satellite_pseudorange}
+    obs_gnsssdr: {file_s: 110.5, tow: 477989.9, first_statistic: dif,
+                  per_statistic: {cn0: 119.3, cn0d: 133.7, cm: 111.6, dif: 110.5, dopd: 110.6}}
+  ds8:
+    sample: {byte: 11000616931, sample_index: 2750154232, file_s: 110.006, tow: 477989.39}   # same as ds7
+    obs_gnsssdr: {file_s: 110.5, tow: 477989.9, first_statistic: [dif, dopd],
+                  per_statistic: {cn0: 113.3, cn0d: 113.6, cm: 111.6, dif: 110.5, dopd: 110.5}}
+
+# Leakage rule (earliest onset over the scenarios of each clean recording,
+# in that clean recording's file time, minus W = 50 epochs = 5 s):
+leakage:
+  cleanStatic:  {earliest: ds2, tow: 477982.6, clean_file_s: 103.2, max_train_end_file_s: 98.2}
+  cleanDynamic: {earliest: ds5, tow: 429677.0, clean_file_s: 102.3, max_train_end_file_s: 97.3}
+# clean file = TOW - 477879.383 (cleanStatic), TOW - 429574.679 (cleanDynamic).

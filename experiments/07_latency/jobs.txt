@@ -1,0 +1,6 @@
+p1_ds6_lat_np50_s0 ds6 --seed 0 --n-p 50 --tag _lat_np50
+p1_ds6_lat_np100_s0 ds6 --seed 0 --n-p 100 --tag _lat_np100
+p1_ds6_lat_np200_s0 ds6 --seed 0 --n-p 200 --tag _lat_np200
+p1_ds6_lat_np400_s0 ds6 --seed 0 --n-p 400 --tag _lat_np400
+p1_ds4_lat_np100_s0 ds4 --seed 0 --n-p 100 --tag _lat_np100
+p1_cleanDynamic_p3_subset_lat_np100_s0 cleanDynamic --seed 0 --attack subset --tag _lat_np100

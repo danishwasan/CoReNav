@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "CoReNav: Counterfactual Recovery of Trustworthy Positioning Under GNSS Spoofing"
+authors:
+  - family-names: Vasan
+    given-names: Danish
+    affiliation: "King Fahd University of Petroleum and Minerals"
+  - family-names: Hammoudeh
+    given-names: Mohammad
+    affiliation: "King Fahd University of Petroleum and Minerals"
+license: MIT
+repository-code: "https://github.com/danishwasan/CoReNav"
+preferred-citation:
+  type: article
+  title: "Counterfactual Recovery of Trustworthy Positioning Under GNSS Spoofing for Autonomous IoT Systems"
+  authors:
+    - family-names: Vasan
+      given-names: Danish
+    - family-names: Hammoudeh
+      given-names: Mohammad
+  journal: "IEEE Internet of Things Journal"
+  notes: "Under review"

@@ -1,0 +1,8 @@
+# Separate environment for GNSS-SDR (kept apart from PyTorch to avoid
+# GNU Radio / C++ runtime conflicts). Used only by scripts/run_gnsssdr.sh.
+#   conda env create -f environment-gnsssdr.yml
+name: gnsssdr
+channels:
+  - conda-forge
+dependencies:
+  - gnss-sdr=0.0.21

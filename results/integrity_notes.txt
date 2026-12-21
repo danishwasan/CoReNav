@@ -1,0 +1,10 @@
+P_IR = 0.001, p_fa = 0.001, N_c = n_sat + 2
+tau_T scale s = 1.859 from 38055 attack-free CoReNav epochs
+protection level: anchor
+full: 40 P1 runs, 36 P2 runs, 281703 epochs
+L0: 8 P1 runs, 12 P2 runs, 74607 epochs
+norefilter: 8 P1 runs, 12 P2 runs, 74607 epochs
+nolatch: 8 P1 runs, 12 P2 runs, 74607 epochs
+noattr: 0 P1 runs, 12 P2 runs, 45666 epochs
+nocc: 0 P1 runs, 12 P2 runs, 45666 epochs
+ablation AL = 10.0

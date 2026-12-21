@@ -1,0 +1,87 @@
+abl_L0_ds1 ds1 --seed 0 --flows-L0 --tag _abl_L0
+abl_L0_ds2 ds2 --seed 0 --flows-L0 --tag _abl_L0
+abl_L0_ds3 ds3 --seed 0 --flows-L0 --tag _abl_L0
+abl_L0_ds4 ds4 --seed 0 --flows-L0 --tag _abl_L0
+abl_L0_ds5 ds5 --seed 0 --flows-L0 --tag _abl_L0
+abl_L0_ds6 ds6 --seed 0 --flows-L0 --tag _abl_L0
+abl_L0_ds7 ds7 --seed 0 --flows-L0 --tag _abl_L0
+abl_L0_ds8 ds8 --seed 0 --flows-L0 --tag _abl_L0
+abl_L0_defense_aware_cleanStatic cleanStatic --seed 0 --attack defense_aware --onset-file-s 150 --flows-L0 --tag _abl_L0
+abl_L0_inertia_drift_cleanStatic cleanStatic --seed 0 --attack inertia_drift --onset-file-s 150 --flows-L0 --tag _abl_L0
+abl_L0_meaconing_cleanStatic cleanStatic --seed 0 --attack meaconing --onset-file-s 150 --flows-L0 --tag _abl_L0
+abl_L0_position_push_cleanStatic cleanStatic --seed 0 --attack position_push --onset-file-s 150 --flows-L0 --tag _abl_L0
+abl_L0_subset_cleanStatic cleanStatic --seed 0 --attack subset --onset-file-s 150 --flows-L0 --tag _abl_L0
+abl_L0_time_push_cleanStatic cleanStatic --seed 0 --attack time_push --onset-file-s 150 --flows-L0 --tag _abl_L0
+abl_L0_defense_aware_cleanDynamic cleanDynamic --seed 0 --attack defense_aware --onset-file-s 150 --flows-L0 --tag _abl_L0
+abl_L0_inertia_drift_cleanDynamic cleanDynamic --seed 0 --attack inertia_drift --onset-file-s 150 --flows-L0 --tag _abl_L0
+abl_L0_meaconing_cleanDynamic cleanDynamic --seed 0 --attack meaconing --onset-file-s 150 --flows-L0 --tag _abl_L0
+abl_L0_position_push_cleanDynamic cleanDynamic --seed 0 --attack position_push --onset-file-s 150 --flows-L0 --tag _abl_L0
+abl_L0_subset_cleanDynamic cleanDynamic --seed 0 --attack subset --onset-file-s 150 --flows-L0 --tag _abl_L0
+abl_L0_time_push_cleanDynamic cleanDynamic --seed 0 --attack time_push --onset-file-s 150 --flows-L0 --tag _abl_L0
+abl_nolatch_ds1 ds1 --seed 0 --no-latch --tag _abl_nolatch
+abl_nolatch_ds2 ds2 --seed 0 --no-latch --tag _abl_nolatch
+abl_nolatch_ds3 ds3 --seed 0 --no-latch --tag _abl_nolatch
+abl_nolatch_ds4 ds4 --seed 0 --no-latch --tag _abl_nolatch
+abl_nolatch_ds5 ds5 --seed 0 --no-latch --tag _abl_nolatch
+abl_nolatch_ds6 ds6 --seed 0 --no-latch --tag _abl_nolatch
+abl_nolatch_ds7 ds7 --seed 0 --no-latch --tag _abl_nolatch
+abl_nolatch_ds8 ds8 --seed 0 --no-latch --tag _abl_nolatch
+abl_nolatch_defense_aware_cleanStatic cleanStatic --seed 0 --attack defense_aware --onset-file-s 150 --no-latch --tag _abl_nolatch
+abl_nolatch_inertia_drift_cleanStatic cleanStatic --seed 0 --attack inertia_drift --onset-file-s 150 --no-latch --tag _abl_nolatch
+abl_nolatch_meaconing_cleanStatic cleanStatic --seed 0 --attack meaconing --onset-file-s 150 --no-latch --tag _abl_nolatch
+abl_nolatch_position_push_cleanStatic cleanStatic --seed 0 --attack position_push --onset-file-s 150 --no-latch --tag _abl_nolatch
+abl_nolatch_subset_cleanStatic cleanStatic --seed 0 --attack subset --onset-file-s 150 --no-latch --tag _abl_nolatch
+abl_nolatch_time_push_cleanStatic cleanStatic --seed 0 --attack time_push --onset-file-s 150 --no-latch --tag _abl_nolatch
+abl_nolatch_defense_aware_cleanDynamic cleanDynamic --seed 0 --attack defense_aware --onset-file-s 150 --no-latch --tag _abl_nolatch
+abl_nolatch_inertia_drift_cleanDynamic cleanDynamic --seed 0 --attack inertia_drift --onset-file-s 150 --no-latch --tag _abl_nolatch
+abl_nolatch_meaconing_cleanDynamic cleanDynamic --seed 0 --attack meaconing --onset-file-s 150 --no-latch --tag _abl_nolatch
+abl_nolatch_position_push_cleanDynamic cleanDynamic --seed 0 --attack position_push --onset-file-s 150 --no-latch --tag _abl_nolatch
+abl_nolatch_subset_cleanDynamic cleanDynamic --seed 0 --attack subset --onset-file-s 150 --no-latch --tag _abl_nolatch
+abl_nolatch_time_push_cleanDynamic cleanDynamic --seed 0 --attack time_push --onset-file-s 150 --no-latch --tag _abl_nolatch
+abl_norefilter_ds1 ds1 --seed 0 --no-refilter --tag _abl_norefilter
+abl_norefilter_ds2 ds2 --seed 0 --no-refilter --tag _abl_norefilter
+abl_norefilter_ds3 ds3 --seed 0 --no-refilter --tag _abl_norefilter
+abl_norefilter_ds4 ds4 --seed 0 --no-refilter --tag _abl_norefilter
+abl_norefilter_ds5 ds5 --seed 0 --no-refilter --tag _abl_norefilter
+abl_norefilter_ds6 ds6 --seed 0 --no-refilter --tag _abl_norefilter
+abl_norefilter_ds7 ds7 --seed 0 --no-refilter --tag _abl_norefilter
+abl_norefilter_ds8 ds8 --seed 0 --no-refilter --tag _abl_norefilter
+abl_norefilter_defense_aware_cleanStatic cleanStatic --seed 0 --attack defense_aware --onset-file-s 150 --no-refilter --tag _abl_norefilter
+abl_norefilter_inertia_drift_cleanStatic cleanStatic --seed 0 --attack inertia_drift --onset-file-s 150 --no-refilter --tag _abl_norefilter
+abl_norefilter_meaconing_cleanStatic cleanStatic --seed 0 --attack meaconing --onset-file-s 150 --no-refilter --tag _abl_norefilter
+abl_norefilter_position_push_cleanStatic cleanStatic --seed 0 --attack position_push --onset-file-s 150 --no-refilter --tag _abl_norefilter
+abl_norefilter_subset_cleanStatic cleanStatic --seed 0 --attack subset --onset-file-s 150 --no-refilter --tag _abl_norefilter
+abl_norefilter_time_push_cleanStatic cleanStatic --seed 0 --attack time_push --onset-file-s 150 --no-refilter --tag _abl_norefilter
+abl_norefilter_defense_aware_cleanDynamic cleanDynamic --seed 0 --attack defense_aware --onset-file-s 150 --no-refilter --tag _abl_norefilter
+abl_norefilter_inertia_drift_cleanDynamic cleanDynamic --seed 0 --attack inertia_drift --onset-file-s 150 --no-refilter --tag _abl_norefilter
+abl_norefilter_meaconing_cleanDynamic cleanDynamic --seed 0 --attack meaconing --onset-file-s 150 --no-refilter --tag _abl_norefilter
+abl_norefilter_position_push_cleanDynamic cleanDynamic --seed 0 --attack position_push --onset-file-s 150 --no-refilter --tag _abl_norefilter
+abl_norefilter_subset_cleanDynamic cleanDynamic --seed 0 --attack subset --onset-file-s 150 --no-refilter --tag _abl_norefilter
+abl_norefilter_time_push_cleanDynamic cleanDynamic --seed 0 --attack time_push --onset-file-s 150 --no-refilter --tag _abl_norefilter
+abl_noattr_defense_aware_cleanStatic cleanStatic --seed 0 --attack defense_aware --onset-file-s 150 --no-attribution --tag _abl_noattr
+abl_noattr_inertia_drift_cleanStatic cleanStatic --seed 0 --attack inertia_drift --onset-file-s 150 --no-attribution --tag _abl_noattr
+abl_noattr_meaconing_cleanStatic cleanStatic --seed 0 --attack meaconing --onset-file-s 150 --no-attribution --tag _abl_noattr
+abl_noattr_position_push_cleanStatic cleanStatic --seed 0 --attack position_push --onset-file-s 150 --no-attribution --tag _abl_noattr
+abl_noattr_subset_cleanStatic cleanStatic --seed 0 --attack subset --onset-file-s 150 --no-attribution --tag _abl_noattr
+abl_noattr_time_push_cleanStatic cleanStatic --seed 0 --attack time_push --onset-file-s 150 --no-attribution --tag _abl_noattr
+abl_noattr_defense_aware_cleanDynamic cleanDynamic --seed 0 --attack defense_aware --onset-file-s 150 --no-attribution --tag _abl_noattr
+abl_noattr_inertia_drift_cleanDynamic cleanDynamic --seed 0 --attack inertia_drift --onset-file-s 150 --no-attribution --tag _abl_noattr
+abl_noattr_meaconing_cleanDynamic cleanDynamic --seed 0 --attack meaconing --onset-file-s 150 --no-attribution --tag _abl_noattr
+abl_noattr_position_push_cleanDynamic cleanDynamic --seed 0 --attack position_push --onset-file-s 150 --no-attribution --tag _abl_noattr
+abl_noattr_subset_cleanDynamic cleanDynamic --seed 0 --attack subset --onset-file-s 150 --no-attribution --tag _abl_noattr
+abl_noattr_time_push_cleanDynamic cleanDynamic --seed 0 --attack time_push --onset-file-s 150 --no-attribution --tag _abl_noattr
+abl_nocc_defense_aware_cleanStatic cleanStatic --seed 0 --attack defense_aware --onset-file-s 150 --no-consistency --tag _abl_nocc
+abl_nocc_inertia_drift_cleanStatic cleanStatic --seed 0 --attack inertia_drift --onset-file-s 150 --no-consistency --tag _abl_nocc
+abl_nocc_meaconing_cleanStatic cleanStatic --seed 0 --attack meaconing --onset-file-s 150 --no-consistency --tag _abl_nocc
+abl_nocc_position_push_cleanStatic cleanStatic --seed 0 --attack position_push --onset-file-s 150 --no-consistency --tag _abl_nocc
+abl_nocc_subset_cleanStatic cleanStatic --seed 0 --attack subset --onset-file-s 150 --no-consistency --tag _abl_nocc
+abl_nocc_time_push_cleanStatic cleanStatic --seed 0 --attack time_push --onset-file-s 150 --no-consistency --tag _abl_nocc
+abl_nocc_defense_aware_cleanDynamic cleanDynamic --seed 0 --attack defense_aware --onset-file-s 150 --no-consistency --tag _abl_nocc
+abl_nocc_inertia_drift_cleanDynamic cleanDynamic --seed 0 --attack inertia_drift --onset-file-s 150 --no-consistency --tag _abl_nocc
+abl_nocc_meaconing_cleanDynamic cleanDynamic --seed 0 --attack meaconing --onset-file-s 150 --no-consistency --tag _abl_nocc
+abl_nocc_position_push_cleanDynamic cleanDynamic --seed 0 --attack position_push --onset-file-s 150 --no-consistency --tag _abl_nocc
+abl_nocc_subset_cleanDynamic cleanDynamic --seed 0 --attack subset --onset-file-s 150 --no-consistency --tag _abl_nocc
+abl_nocc_time_push_cleanDynamic cleanDynamic --seed 0 --attack time_push --onset-file-s 150 --no-consistency --tag _abl_nocc
+p1_ds2_abl_white_s0 ds2 --seed 0 --residuals white --tag _abl_white
+p1_ds4_abl_white_s0 ds4 --seed 0 --residuals white --tag _abl_white
+p1_ds8_abl_white_s0 ds8 --seed 0 --residuals white --tag _abl_white

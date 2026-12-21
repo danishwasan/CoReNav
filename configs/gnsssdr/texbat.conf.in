@@ -1,0 +1,107 @@
+; GNSS-SDR configuration for TEXBAT. One configuration for all 10 recordings
+; (paper, Section V-A).
+; Template: scripts/run_gnsssdr.sh replaces the @...@ fields for each run.
+;
+; Input format, checked on 2026-12-08:
+;   - interleaved I/Q, little-endian int16 (UT's scott.m reads 'int16' on
+;     Windows; a histogram of cleanStatic is Gaussian with rms ~1650 counts,
+;     while big-endian decoding gives uniform noise);
+;   - 25 MS/s complex baseband at GPS L1 (IQ Rate 25e6 and dt = 40 ns in the
+;     .xml metadata).
+; Processing: decimate by 5 to 5 MS/s complex, GPS L1 C/A only, 12 channels.
+; Outputs: RINEX 3 obs/nav at 10 Hz, the Observables dump (.mat), and
+; per-channel tracking dumps when @TRK_DUMP@ = true.
+
+[GNSS-SDR]
+GNSS-SDR.internal_fs_sps=5000000
+GNSS-SDR.observable_interval_ms=20
+
+;######### SIGNAL_SOURCE ############
+SignalSource.implementation=File_Signal_Source
+SignalSource.filename=@INPUT@
+SignalSource.item_type=ishort
+SignalSource.sampling_frequency=25000000
+SignalSource.samples=@SAMPLES@
+SignalSource.repeat=false
+SignalSource.enable_throttle_control=false
+SignalSource.dump=false
+
+;######### SIGNAL_CONDITIONER ############
+SignalConditioner.implementation=Signal_Conditioner
+DataTypeAdapter.implementation=Ishort_To_Complex
+; Low-pass (+/-2 MHz, covers the C/A main lobe) and decimation 25 -> 5 MS/s.
+InputFilter.implementation=Freq_Xlating_Fir_Filter
+InputFilter.input_item_type=gr_complex
+InputFilter.output_item_type=gr_complex
+InputFilter.taps_item_type=float
+InputFilter.filter_type=lowpass
+InputFilter.bw=4000000
+InputFilter.tw=500000
+InputFilter.sampling_frequency=25000000
+InputFilter.IF=0
+InputFilter.decimation_factor=5
+InputFilter.dump=false
+Resampler.implementation=Pass_Through
+
+;######### CHANNELS ############
+Channels_1C.count=12
+Channels.in_acquisition=1
+Channel.signal=1C
+
+;######### ACQUISITION ############
+Acquisition_1C.implementation=GPS_L1_CA_PCPS_Acquisition
+Acquisition_1C.item_type=gr_complex
+Acquisition_1C.coherent_integration_time_ms=1
+Acquisition_1C.max_dwells=2
+Acquisition_1C.pfa=0.01
+Acquisition_1C.doppler_max=5000
+Acquisition_1C.doppler_step=250
+Acquisition_1C.blocking=true
+Acquisition_1C.dump=false
+
+;######### TRACKING ############
+Tracking_1C.implementation=GPS_L1_CA_DLL_PLL_Tracking
+Tracking_1C.item_type=gr_complex
+Tracking_1C.pll_bw_hz=35.0
+Tracking_1C.dll_bw_hz=2.0
+Tracking_1C.early_late_space_chips=0.5
+Tracking_1C.cn0_min=25
+Tracking_1C.max_lock_fail=50
+Tracking_1C.dump=@TRK_DUMP@
+Tracking_1C.dump_mat=true
+Tracking_1C.dump_filename=@OUT@/trk/trk_ch_
+
+;######### TELEMETRY DECODER ############
+TelemetryDecoder_1C.implementation=GPS_L1_CA_Telemetry_Decoder
+TelemetryDecoder_1C.dump=false
+
+;######### OBSERVABLES ############
+Observables.implementation=Hybrid_Observables
+Observables.dump=true
+Observables.dump_mat=true
+Observables.dump_filename=@OUT@/observables.dat
+
+;######### PVT ############
+; Single-point positioning; the receiver's own solution is used only as a
+; sanity check and as the "Unprot." navigation reference. CoReNav and the
+; baselines run on the RINEX observables in Python.
+PVT.implementation=RTKLIB_PVT
+PVT.positioning_mode=Single
+PVT.iono_model=Broadcast
+PVT.trop_model=Saastamoinen
+PVT.output_rate_ms=100
+PVT.display_rate_ms=1000
+PVT.rinex_version=3
+PVT.rinexobs_rate_ms=100
+PVT.output_enabled=true
+PVT.rinex_output_enabled=true
+PVT.gpx_output_enabled=false
+PVT.kml_output_enabled=false
+PVT.geojson_output_enabled=false
+PVT.nmea_output_file_enabled=true
+PVT.xml_output_enabled=false
+PVT.rtcm_output_file_enabled=false
+PVT.output_path=@OUT@
+PVT.dump=true
+PVT.dump_mat=true
+PVT.dump_filename=@OUT@/pvt.dat

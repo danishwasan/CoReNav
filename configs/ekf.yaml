@@ -1,0 +1,76 @@
+# Tuning of the navigation filter Pi (corenav/nav/ekf.py).
+# These are filter tuning values, not device specifications. Report them in
+# Section V-C. The IMU noise terms are NOT set here: the filter takes them from
+# the same grade as the simulator (configs/imu_grades.yaml), so that the filter
+# is consistent, as Proposition 3 assumes.
+
+measurement:
+  # Pseudorange: sigma^2 = a^2 + a^2 / sin^2(el). Initial value from the
+  # 2.5-m median SPP residual RMS on cleanStatic (2026-12-08). Replaced by the
+  # flow-based R_k once the flows are trained.
+  rho_sigma_a_m: 1.5
+  # Time-correlated pseudorange error (multipath): one Gauss-Markov state per
+  # satellite. Fitted (2026-12-09) to the cleanStatic residuals of the whole
+  # pre-cutoff clean window, file time 38.7-80 s: autocorrelation
+  # f exp(-lag/tau) with f = 0.996, tau = 7.7 s, total a = 2.29 m. (Test window
+  # 80-480 s, not used: tau = 5.1 s, a = 1.87 m, so these values are conservative.)
+  rho_gm: true
+  rho_gm_tau_s: 7.7
+  rho_gm_sigma_a_m: 2.29
+  rho_white_sigma_a_m: 0.15     # white part, used when rho_gm is true
+  rhodot_sigma_a_mps: 0.1      # Doppler: phi-rate vs Doppler std was 0.16 m/s at 10 Hz
+  # Time-differenced carrier phase (TDCP) between consecutive 10-Hz epochs.
+  # Set from the TDCP residuals of cleanStatic (scripts/train_flows.py, gauss_el).
+  tdcp_cn0_min_dbhz: 35.0
+  carrier_lock_min: 0.85      # PLL lock indicator floor for TDCP and Doppler (configs/flows.yaml)
+  tdcp_sigma_a_m: 0.0005       # ML fit 0.44 mm on the cleanStatic training window (2026-12-09), rounded up
+  el_mask_deg: 10.0
+  # Receiver time re-synchronisation (GNSS-SDR, after an observables gap):
+  # re-initialise the clock bias only when the gap exceeds this AND every
+  # channel restarts its arc (see NavFilter._maybe_resync_clock).
+  resync_min_gap_s: 0.15
+
+# Per-recording overrides of `measurement`, applied by scripts/run_shift_real.py
+# to the recording a scenario replays. Same rule as for cleanStatic: ML fit of
+# the elevation model (train_flows.py, gauss_el) on the training window, rounded
+# up. With the cleanStatic value 0.5 mm the filter on cleanDynamic drifted to
+# 30-176 m from the reference (TDCP of a moving receiver is several mm with
+# slips); without TDCP it stayed at 1-9 m, with 3 mm at 0.7-5.7 m (2026-12-15).
+recordings:
+  cleanDynamic:
+    tdcp_sigma_a_m: 0.011        # ML fit 10.8 mm (cleanDynamic, file 37.7-97 s)
+    rhodot_sigma_a_mps: 0.30     # ML fit 0.30 m/s
+
+# Non-holonomic constraint (zero lateral and vertical body velocity) at the
+# odometer epochs (NavFilter.nhc_update). The synthesized dynamic trajectory
+# satisfies it to 1.3 cm/s lateral and 13 cm/s vertical (max; p99.9 1.2 / 3.0
+# cm/s), so 0.1 m/s is conservative. Added 2026-12-18: with the odometer
+# alone, the lateral velocity error is unbounded (5-min outage: 200-300 m).
+motion:
+  nhc: true
+  nhc_sigma_mps: 0.1
+
+process:
+  clock_bias_psd: 0.1          # S_b, m^2/s   (receiver clock phase noise)
+  clock_drift_psd: 0.01        # S_d, m^2/s^3 (receiver clock frequency noise)
+  # Code-minus-carrier clock offset c (pseudorange only) and its rate: on
+  # cleanDynamic the satellite-common code-minus-carrier drifts by -1 to -6
+  # cm/s, changing over minutes (2026-12-15); none on cleanStatic. A time push
+  # moves code and carrier together and at m/s, so these do not absorb it.
+  code_carrier_psd: 1.0e-4      # m^2/s
+  code_carrier_rate_psd: 1.0e-5 # m^2/s^3 (a few cm/s over 400 s)
+
+init:
+  code_carrier_rate_sigma_mps: 0.1   # prior on dc/dt (c itself starts at 0: b is the SPP code clock)
+  # Roll, pitch, yaw (1 sigma). The initial attitude is drawn about the truth
+  # with these sigmas (an assumed alignment accuracy; state it in the paper).
+  # Roll/pitch 0.3 deg ~ static levelling with the SCHA63T accelerometer offset
+  # (4.5 mg 1-sigma -> 0.26 deg). With [1, 1, 5] the EKF was inconsistent
+  # (velocity NEES ~5 vs 3) from the large-heading-error linearization
+  # transient; with [0.3, 0.3, 1] the Monte Carlo NEES is consistent
+  # (2026-12-08, scripts/check_ekf_consistency.py).
+  att_sigma_deg: [0.3, 0.3, 1.0]
+  vel_sigma_mps: 0.5
+  pos_sigma_m: 5.0
+  clock_bias_sigma_m: 100.0
+  clock_drift_sigma_mps: 10.0

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+logs/
+*.log
+*.parquet
+*.bin
+*.dat
+*.mat
+.ipynb_checkpoints/
+.DS_Store

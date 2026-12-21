@@ -1,0 +1,48 @@
+# IMU and odometer error parameters for corenav.sim.imu.
+# Every number must come from a cited source; `null` means "not yet verified"
+# and the simulator refuses to run with it. Values are per axis, in the units
+# shown, as they appear in the source; the code converts them to SI.
+#
+# Error model (paper Eq. imu): measurement = truth + bias + white noise, with
+#   bias = turn-on offset (drawn once per run, N(0, (offset_3sigma/3)^2))
+#        + first-order Gauss-Markov in-run term, steady-state std = bias
+#          instability, correlation time `bias_corr_time_s`.
+# For runs much shorter than bias_corr_time_s the Gauss-Markov term behaves
+# as a random walk, consistent with the "bias random walk" wording of the paper.
+
+grades:
+  # Higher grade. Source: Murata Electronics Oy, "SCHA63T-K03 Data Sheet",
+  # Doc. No. 8019, Rev. 1, Tables 2 and 3 (pp. 5-7). Downloaded 2026-12-08 from
+  # https://www.murata.com/-/media/webrenewal/products/sensor/pdf/datasheet/scha63t-k03_datasheet_short.ashx
+  # Murata markets SCHA63T for industrial applications (not AEC-Q100); see the
+  # note in the development log before calling it "automotive grade" in the paper.
+  # The ARW/VRW figures in the same tables (0.09 deg/sqrt(h), 35.0 mm/s/sqrt(h))
+  # agree with the noise densities below.
+  scha63t:
+    label: "Murata SCHA63T-K03"
+    gyro_noise_density_dps_rtHz: 0.0015       # typ., Table 2
+    gyro_bias_instability_dph: 1.64           # typ., Table 2 (Allan min / 0.664)
+    gyro_offset_3sigma_dps: 0.8               # after calibration, Table 2
+    accel_noise_density_ug_rtHz: 59.5         # typ., Table 3
+    accel_bias_instability_ug: 12.2           # typ., Table 3 (Allan min / 0.664)
+    accel_offset_3sigma_mg: 13.5              # after calibration, Table 3
+
+  # Consumer grade. Intended source: TDK InvenSense ICM-42688-P datasheet
+  # (DS-000347). The TDK site returned HTTP 503 on 2026-12-08; fill in from the
+  # datasheet before use.
+  consumer:
+    label: "TDK InvenSense ICM-42688-P"
+    gyro_noise_density_dps_rtHz: null
+    gyro_bias_instability_dph: null
+    gyro_offset_3sigma_dps: null
+    accel_noise_density_ug_rtHz: null
+    accel_bias_instability_ug: null
+    accel_offset_3sigma_mg: null
+
+# Modelling choices (not device specifications). State them in Section V-C.
+model:
+  imu_rate_hz: 100
+  bias_corr_time_s: null       # Gauss-Markov correlation time; set and report
+  odo_rate_hz: 10
+  odo_noise_std_mps: null      # wheel-speed noise; needs a cited source
+  heading_hold_speed_mps: 0.5  # below this speed the vehicle heading is held
