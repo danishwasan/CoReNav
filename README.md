@@ -1,6 +1,6 @@
 # CoReNav: Counterfactual Recovery of Trustworthy Positioning Under GNSS Spoofing
 
-Code, configurations, trained models, and aggregated results for the paper
+Code, configurations, trained models, per-epoch run logs, and aggregated results for the paper
 
 > D. Vasan and M. Hammoudeh, "Counterfactual Recovery of Trustworthy Positioning Under GNSS Spoofing for Autonomous IoT Systems," *IEEE Internet of Things Journal*, under review.
 
@@ -11,7 +11,7 @@ CoReNav models the navigation stack of an autonomous IoT platform (GNSS receiver
 3. certifies it with an inertially anchored protection level, or abstains, and
 4. selects the mitigation action (counterfactual recovery, inertial fallback, safe stop) counterfactually.
 
-This repository reproduces every table and figure of the experimental study (Sections V and VI of the paper). It ships the aggregated results, so the paper's numbers can be checked without re-running anything (see [Verify the paper's numbers](#verify-the-papers-numbers-without-re-running)).
+This repository reproduces every table and figure of the experimental study (Sections V and VI of the paper). It ships the aggregated results and the per-epoch logs of all 179 runs, so the paper's numbers can be checked, and the aggregation repeated, without re-running any experiment (see [Verify the paper's numbers](#verify-the-papers-numbers-without-re-running)).
 
 ---
 
@@ -57,6 +57,7 @@ CoReNav/
 │   ├── 08_aggregate_and_figures/  tables and figures from the run logs
 │   └── run_jobs.sh           runs a job list locally or on SLURM
 ├── models/flows/             trained flows used in the paper (cleanStatic/cleanDynamic, L = 5 and L = 0)
+├── runs/                     per-epoch logs of the 179 runs reported in the paper (*.parquet, 253 MB)
 ├── results/                  aggregated results behind every table and figure of the paper
 ├── figures/                  plot_results.py and the paper's result figures
 ├── tests/                    unit tests (55)
@@ -233,7 +234,20 @@ Key values (P1, horizontal RMSE in m, mean over five seeds):
 | INS-FB | 1.0 | 1.0 | 1.2 | 1.9 | 5.3 | 4.4 | 1.3 | 1.0 |
 | CoReNav | 0.7 | 0.5 | 0.8 | 1.5 | 5.4 | 4.6 | 1.0 | 0.7 |
 
-Integrity at AL = 10 m over P1 and P2: MI rate 1.0 × 10⁻², HMI rate 9.9 × 10⁻⁵, availability 85.4 %. All misleading epochs come from the defense-aware attack on the dynamic recording, where the detector's reference epoch k0 falls after the onset (the case excluded by Proposition 3 of the paper); on TEXBAT alone no epoch is misleading.
+Integrity at AL = 10 m over P1 and P2: MI rate 1.0 × 10⁻², HMI rate 9.9 × 10⁻⁵, availability 85.4 %. The 28 hazardous epochs lie within 3.1 s of one run and exceed the alert limit by at most 3.5 cm; a rate this low is below what the data can verify. All misleading epochs come from the defense-aware attack on the dynamic recording, where the detector's reference epoch k0 falls after the onset (the case excluded by Proposition 3 of the paper); on TEXBAT alone no epoch is misleading.
+
+### Re-aggregate from the run logs
+
+`runs/<recording>/p1_*.parquet` are the per-epoch logs of the 179 runs (P1: 50, P2: 36, ablations: 87, latency: 6), in the format described under [Reproducing the experiments](#reproducing-the-experiments). Step 8 rebuilds every file in `results/` from them; writing to a separate folder lets you compare the output with the shipped files:
+
+```bash
+export CORENAV_OBS=runs CORENAV_RESULTS=/tmp/corenav_check && mkdir -p "$CORENAV_RESULTS"
+python scripts/aggregate_p1.py --p-ir 1e-3 --p-fa 1e-3 --al 5 10 20
+python scripts/aggregate_p3.py
+python scripts/aggregate_integrity.py --p-ir 1e-3 --p-fa 1e-3 --al 5 10 20
+python scripts/latency_summary.py
+for f in results/*.csv; do cmp "$f" "/tmp/corenav_check/$(basename "$f")"; done   # no output: identical
+```
 
 To redraw the figures from the shipped results:
 

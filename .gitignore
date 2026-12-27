@@ -9,3 +9,6 @@ logs/
 *.mat
 .ipynb_checkpoints/
 .DS_Store
+
+# per-epoch logs of the runs reported in the paper
+!runs/**/*.parquet
