@@ -2,7 +2,7 @@
 
 Code, configurations, trained models, per-epoch run logs, and aggregated results for the paper
 
-> D. Vasan and M. Hammoudeh, "Counterfactual Recovery of Trustworthy Positioning Under GNSS Spoofing for Autonomous IoT Systems," *IEEE Internet of Things Journal*, under review.
+> D. Vasan, M. Hammoudeh, and Y. Xue, "Counterfactual Recovery of Trustworthy Positioning Under GNSS Spoofing for Autonomous IoT Systems," *IEEE Internet of Things Journal*, under review.
 
 CoReNav models the navigation stack of an autonomous IoT platform (GNSS receiver, IMU, wheel odometer) as a physics-informed neural structural causal model (SCM) and treats spoofing as an intervention on the signal mechanisms of the spoofed satellites. During an attack it answers a counterfactual question: *which position would the receiver have reported, for the motion actually performed, had the spoofer never transmitted?* It
 
